@@ -8,10 +8,7 @@ import YouTubePlayer from "../../../components/YouTubePlayer";
 import EmbedPlayer from "../../../components/EmbedPlayer";
 import Chat from "../../../components/Chat";
 import Queue from "../../../components/Queue";
-<<<<<<< HEAD
-=======
 import CallPanel from "../../../components/CallPanel";
->>>>>>> 1bfbb14 (second commit)
 import { getPusherClient } from "../../../lib/pusher-client";
 
 const PRESETS = [2, 4, 6, 10, 25];
@@ -221,10 +218,6 @@ export default function RoomPage({ params }) {
     } catch {}
   }, [code, toPlayableRoomState]);
 
-<<<<<<< HEAD
-  // Visibility-aware 6s recovery poll (protects free DB compute limits)
-=======
->>>>>>> 1bfbb14 (second commit)
   useEffect(() => {
     if (joinState !== "joined" || !room) return;
     let cancelled = false;
@@ -303,19 +296,11 @@ export default function RoomPage({ params }) {
   if (room === null) {
     return (
       <main className="min-h-screen">
-<<<<<<< HEAD
-        <Nav username={user?.username} />
-        <div className="max-w-md mx-auto px-6 py-24 text-center">
-          <h1 className="text-xl font-bold text-white mb-2">Room not found</h1>
-          <p className="text-neutral-400 text-sm mb-6">Double-check the room code and try again.</p>
-          <Link href="/rooms" className="text-violet-400 text-sm hover:underline">
-=======
         <Nav username={user?.username} email={user?.email} />
         <div className="max-w-md mx-auto px-6 py-24 text-center">
           <h1 className="font-serif text-3xl text-white mb-2">Room not found</h1>
           <p className="text-neutral-400 text-sm mb-6">Double-check the room code and try again.</p>
           <Link href="/rooms" className="text-accent text-sm hover:underline">
->>>>>>> 1bfbb14 (second commit)
             ← Back to rooms
           </Link>
         </div>
@@ -360,49 +345,6 @@ export default function RoomPage({ params }) {
     );
 
   return (
-<<<<<<< HEAD
-    <main className="min-h-screen pb-10">
-      <Nav username={user.username} />
-
-      <div className={`${theatreMode ? "max-w-[1600px]" : "max-w-7xl"} mx-auto px-3 sm:px-6 pt-4 sm:pt-6`}>
-        {/* Room Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg sm:text-xl font-bold text-white truncate">{room.name}</h1>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.06] text-neutral-300 border border-white/[0.08]">
-                {room.code}
-              </span>
-              {isHost && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30 px-2 py-0.5 rounded-full">
-                  Host
-                </span>
-              )}
-              <span className="text-xs text-neutral-400">
-                · {participants.length}/{room.max_participants} watching
-              </span>
-            </div>
-            <p className="text-xs text-neutral-400 truncate mt-0.5">
-              Now playing:{" "}
-              <span className="text-neutral-200 font-medium">
-                {currentVideoTitle || room.original_video_title || "Video"}
-              </span>
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setTheatreMode((t) => !t)}
-              className="hidden lg:inline-flex items-center px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-medium text-neutral-200 transition-colors"
-            >
-              {theatreMode ? "Default View" : "Theatre Mode"}
-            </button>
-
-            {isHost && (
-              <button
-                onClick={() => setShowSettings((s) => !s)}
-                className="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-medium text-neutral-200 transition-colors"
-=======
     <main className="min-h-screen pb-12">
       <Nav username={user.username} email={user.email} />
 
@@ -448,26 +390,10 @@ export default function RoomPage({ params }) {
               <button
                 onClick={() => setShowSettings((s) => !s)}
                 className="btn-secondary text-xs px-3.5 py-2 rounded-lg"
->>>>>>> 1bfbb14 (second commit)
               >
                 Capacity
               </button>
             )}
-<<<<<<< HEAD
-
-            <button
-              onClick={copyInviteLink}
-              className="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition-colors shadow-lg shadow-violet-600/20"
-            >
-              {copied ? "✓ Link Copied" : "Share Invite"}
-            </button>
-          </div>
-        </div>
-
-        {/* Host Capacity Popover Bar */}
-        {isHost && showSettings && (
-          <div className="mb-4 glass-card rounded-2xl p-4 flex flex-wrap items-center gap-2 text-xs">
-=======
             <Link href="/rooms" className="btn-secondary text-xs px-3.5 py-2 rounded-lg hover:text-red-300">
               Leave room
             </Link>
@@ -477,7 +403,6 @@ export default function RoomPage({ params }) {
         {/* Host Capacity Popover */}
         {isHost && showSettings && (
           <div className="mb-4 vynema-card rounded-xl p-3.5 flex flex-wrap items-center gap-2 text-xs">
->>>>>>> 1bfbb14 (second commit)
             <span className="text-neutral-400 font-medium mr-1">Max viewers:</span>
             {PRESETS.map((n) => (
               <button
@@ -488,13 +413,8 @@ export default function RoomPage({ params }) {
                 }}
                 className={`px-2.5 py-1 rounded-lg border transition-colors ${
                   Number(capacityInput) === n
-<<<<<<< HEAD
-                    ? "border-violet-500 text-violet-300 bg-violet-500/15"
-                    : "border-white/[0.1] text-neutral-400 hover:text-white"
-=======
                     ? "border-accent text-white bg-accent-soft"
                     : "border-line text-neutral-400 hover:text-white"
->>>>>>> 1bfbb14 (second commit)
                 }`}
               >
                 {n}
@@ -507,40 +427,18 @@ export default function RoomPage({ params }) {
               type="text"
               inputMode="numeric"
               placeholder="1-500"
-<<<<<<< HEAD
-              className="w-20 bg-black/50 border border-white/[0.1] rounded-lg px-2.5 py-1 text-white"
-=======
               className="w-20 bg-canvas border border-line rounded-lg px-2.5 py-1 text-white"
->>>>>>> 1bfbb14 (second commit)
             />
           </div>
         )}
 
         {joinError && (
-<<<<<<< HEAD
-          <div className="mb-4 p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-sm text-red-300">
-=======
           <div className="mb-4 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-sm text-red-300">
->>>>>>> 1bfbb14 (second commit)
             {joinError}
           </div>
         )}
 
         {joinState !== "joined" ? (
-<<<<<<< HEAD
-          <div className="glass-card rounded-3xl p-12 text-center">
-            {joinState === "checking" || joinState === "connecting" ? (
-              <>
-                <p className="font-semibold text-white mb-1">
-                  {joinState === "checking" ? "Checking room availability..." : "Connecting to live sync..."}
-                </p>
-                <p className="text-sm text-neutral-400">Your seat is being reserved.</p>
-              </>
-            ) : (
-              <>
-                <p className="font-semibold text-white mb-1">Unable to enter room</p>
-                <p className="text-sm text-neutral-400">Ask the host to increase the room capacity.</p>
-=======
           <div className="vynema-card rounded-2xl p-12 text-center">
             {joinState === "checking" || joinState === "connecting" ? (
               <>
@@ -553,119 +451,10 @@ export default function RoomPage({ params }) {
               <>
                 <p className="font-serif text-2xl text-white mb-1">Unable to enter room</p>
                 <p className="text-xs text-neutral-400">Ask the host to increase the room capacity.</p>
->>>>>>> 1bfbb14 (second commit)
               </>
             )}
           </div>
         ) : (
-<<<<<<< HEAD
-          <>
-            {/* Main Stage + Chat */}
-            <div className={`grid gap-4 sm:gap-5 ${theatreMode ? "grid-cols-1" : "lg:grid-cols-[1fr_340px]"}`}>
-              <div className="space-y-4">
-                <div className="sticky top-[104px] md:static z-20">{playerNode}</div>
-
-                {/* Desktop Queue */}
-                <div className="hidden lg:block">
-                  <Queue
-                    code={code}
-                    channel={channel}
-                    isHost={isHost}
-                    currentVideoTitle={currentVideoTitle}
-                    currentVideoRef={currentVideoRef}
-                    originalVideoTitle={room.original_video_title || room.video_title}
-                    originalVideoRef={room.original_video_url || room.video_url}
-                    onPlayOriginal={async () => {
-                      const res = await fetch(`/api/rooms/${code}/queue/original`, { method: "POST" });
-                      const data = await res.json();
-                      if (!res.ok) return alert(data.error || "Couldn't play the original video");
-                      applyRoomVideo({
-                        videoUrl: data.playableVideoUrl,
-                        fallbackUrl: data.fallbackUrl || null,
-                        videoTitle: data.room?.original_video_title || data.room?.video_title,
-                        videoSource: data.room?.original_video_source || data.room?.video_source,
-                        videoRef: data.room?.original_video_url || data.room?.video_url,
-                        autoplay: true,
-                      });
-                    }}
-                    onVideoChange={applyRoomVideo}
-                    onAddToQueue={addToQueue}
-                  />
-                </div>
-              </div>
-
-              {/* Desktop Chat */}
-              <div className={`hidden lg:block ${theatreMode ? "h-[420px]" : "h-[560px]"}`}>
-                <Chat
-                  channel={channel}
-                  broadcast={broadcast}
-                  username={user.username}
-                  participants={participants}
-                  onAddToQueue={addToQueue}
-                />
-              </div>
-
-              {/* Mobile & Tablet Tabbed Panel (Chat | Queue) */}
-              <div className="lg:hidden space-y-3">
-                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08]">
-                  <button
-                    onClick={() => setMobileTab("chat")}
-                    className={`py-2 rounded-lg text-xs font-semibold transition-colors ${
-                      mobileTab === "chat" ? "bg-violet-600 text-white" : "text-neutral-400"
-                    }`}
-                  >
-                    Live Chat &amp; Viewers
-                  </button>
-                  <button
-                    onClick={() => setMobileTab("queue")}
-                    className={`py-2 rounded-lg text-xs font-semibold transition-colors ${
-                      mobileTab === "queue" ? "bg-violet-600 text-white" : "text-neutral-400"
-                    }`}
-                  >
-                    Up Next Queue
-                  </button>
-                </div>
-
-                {mobileTab === "chat" ? (
-                  <div className="h-[420px]">
-                    <Chat
-                      channel={channel}
-                      broadcast={broadcast}
-                      username={user.username}
-                      participants={participants}
-                      onAddToQueue={addToQueue}
-                    />
-                  </div>
-                ) : (
-                  <Queue
-                    code={code}
-                    channel={channel}
-                    isHost={isHost}
-                    currentVideoTitle={currentVideoTitle}
-                    currentVideoRef={currentVideoRef}
-                    originalVideoTitle={room.original_video_title || room.video_title}
-                    originalVideoRef={room.original_video_url || room.video_url}
-                    onPlayOriginal={async () => {
-                      const res = await fetch(`/api/rooms/${code}/queue/original`, { method: "POST" });
-                      const data = await res.json();
-                      if (!res.ok) return alert(data.error || "Couldn't play the original video");
-                      applyRoomVideo({
-                        videoUrl: data.playableVideoUrl,
-                        fallbackUrl: data.fallbackUrl || null,
-                        videoTitle: data.room?.original_video_title || data.room?.video_title,
-                        videoSource: data.room?.original_video_source || data.room?.video_source,
-                        videoRef: data.room?.original_video_url || data.room?.video_url,
-                        autoplay: true,
-                      });
-                    }}
-                    onVideoChange={applyRoomVideo}
-                    onAddToQueue={addToQueue}
-                  />
-                )}
-              </div>
-            </div>
-          </>
-=======
           <div className={`grid gap-5 ${theatreMode ? "grid-cols-1" : "lg:grid-cols-[1fr_350px]"}`}>
             <div className="space-y-4">
               <div className="sticky top-[104px] md:static z-20">{playerNode}</div>
@@ -796,7 +585,6 @@ export default function RoomPage({ params }) {
               )}
             </div>
           </div>
->>>>>>> 1bfbb14 (second commit)
         )}
       </div>
     </main>

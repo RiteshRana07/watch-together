@@ -1,92 +1,9 @@
 "use client";
-<<<<<<< HEAD
-=======
 import { useEffect, useRef, useState } from "react";
->>>>>>> 1bfbb14 (second commit)
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 const LINKS = [
-<<<<<<< HEAD
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/library", label: "Library" },
-  { href: "/rooms", label: "Rooms" },
-];
-
-export default function Nav({ username }) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const initial = (username || "U").slice(0, 1).toUpperCase();
-
-  return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#07070c]/80 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 gap-3">
-        <div className="flex items-center gap-6 sm:gap-8 min-w-0">
-          <Link href="/dashboard" className="flex items-center gap-2.5 group shrink-0">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-500/25">
-              <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5.14v14l11-7-11-7z" />
-              </svg>
-            </span>
-            <span className="font-semibold text-base tracking-tight text-white">
-              Watch<span className="text-violet-400">Together</span>
-            </span>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.06] rounded-xl p-1">
-            {LINKS.map((l) => {
-              const active = pathname === l.href || (l.href !== "/dashboard" && pathname?.startsWith(l.href));
-              return (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm transition-all ${
-                    active
-                      ? "bg-white/[0.1] text-white font-medium shadow-sm"
-                      : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"
-                  }`}
-                >
-                  {l.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <Link
-            href="/rooms/create"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-medium transition-colors shadow-lg shadow-violet-600/20"
-          >
-            <span>+</span> New Room
-          </Link>
-
-          {username && (
-            <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
-              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-[11px] font-bold text-white flex items-center justify-center">
-                {initial}
-              </span>
-              <span className="text-xs font-medium text-neutral-200 max-w-[90px] truncate hidden sm:inline">
-                {username}
-              </span>
-            </div>
-          )}
-
-          <button
-            onClick={async () => {
-              await fetch("/api/auth/logout", { method: "POST" });
-              router.push("/");
-            }}
-            className="px-3 py-1.5 rounded-xl text-xs font-medium text-neutral-400 hover:text-white hover:bg-white/[0.06] transition-colors"
-          >
-            Sign out
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile navigation strip */}
-      <div className="md:hidden border-t border-white/[0.06] px-3 py-1.5 flex items-center justify-around bg-[#07070c]/95">
-=======
   { href: "/dashboard", label: "Home" },
   { href: "/library", label: "My Library" },
   { href: "/rooms", label: "Watch Rooms" },
@@ -197,7 +114,6 @@ export default function Nav({ username, email }) {
 
       {/* Mobile Nav Strip */}
       <div className="md:hidden border-t border-line px-3 py-1.5 flex items-center justify-around bg-canvas/95">
->>>>>>> 1bfbb14 (second commit)
         {LINKS.map((l) => {
           const active = pathname === l.href || (l.href !== "/dashboard" && pathname?.startsWith(l.href));
           return (
@@ -205,26 +121,13 @@ export default function Nav({ username, email }) {
               key={l.href}
               href={l.href}
               className={`flex-1 text-center py-1.5 rounded-lg text-xs font-medium transition-colors ${
-<<<<<<< HEAD
-                active ? "bg-violet-500/20 text-violet-300" : "text-neutral-400"
-=======
                 active ? "bg-accent-soft text-white" : "text-neutral-400"
->>>>>>> 1bfbb14 (second commit)
               }`}
             >
               {l.label}
             </Link>
           );
         })}
-<<<<<<< HEAD
-        <Link
-          href="/rooms/create"
-          className="ml-1 px-3 py-1.5 rounded-lg bg-violet-600 text-white text-xs font-medium"
-        >
-          + Room
-        </Link>
-=======
->>>>>>> 1bfbb14 (second commit)
       </div>
     </header>
   );

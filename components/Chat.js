@@ -1,11 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-<<<<<<< HEAD
-const { parseVideoUrl } = require("../lib/video-embed");
-=======
 const { parseVideoUrl, getProviderLabel } = require("../lib/video-embed");
 const { extractYouTubeId } = require("../lib/youtube");
->>>>>>> 1bfbb14 (second commit)
 
 const EMOJIS = ["❤️", "😂", "😮", "👏", "🔥", "🍿"];
 const URL_PATTERN = /(https?:\/\/[^\s]+)/i;
@@ -16,13 +12,10 @@ export default function Chat({
   username,
   participants,
   onAddToQueue,
-<<<<<<< HEAD
-=======
   room,
   currentVideoTitle,
   currentVideoSource,
   currentVideoUrl,
->>>>>>> 1bfbb14 (second commit)
 }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
@@ -81,65 +74,6 @@ export default function Chat({
   }
 
   return (
-<<<<<<< HEAD
-    <div className="flex flex-col h-full glass-card rounded-2xl overflow-hidden">
-      {/* Header Tabs */}
-      <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/[0.08] bg-white/[0.02]">
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => setTab("chat")}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
-              tab === "chat" ? "bg-white/[0.1] text-white" : "text-neutral-400 hover:text-white"
-            }`}
-          >
-            Live Chat
-          </button>
-          <button
-            onClick={() => setTab("people")}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
-              tab === "people" ? "bg-white/[0.1] text-white" : "text-neutral-400 hover:text-white"
-            }`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            {participants.length} Watching
-          </button>
-        </div>
-      </div>
-
-      {tab === "people" ? (
-        <div className="flex-1 overflow-y-auto p-3 space-y-2">
-          {participants.map((p) => (
-            <div
-              key={p.id}
-              className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.05]"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-500/80 to-fuchsia-500/80 text-xs font-semibold text-white flex items-center justify-center shrink-0">
-                  {(p.username || "U").slice(0, 1).toUpperCase()}
-                </span>
-                <span className="text-sm text-neutral-200 truncate">{p.username}</span>
-              </div>
-              {p.isHost ? (
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30 px-2 py-0.5 rounded-full">
-                  Host
-                </span>
-              ) : (
-                <span className="text-[10px] font-medium uppercase tracking-wider bg-white/[0.06] text-neutral-400 px-2 py-0.5 rounded-full">
-                  Viewer
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-      ) : (
-        <>
-          <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 text-sm">
-            {messages.length === 0 && (
-              <div className="h-full flex flex-col items-center justify-center text-center px-4">
-                <p className="text-xs text-neutral-400 font-medium">Room chat is live</p>
-                <p className="text-[11px] text-neutral-600 mt-1">
-                  Say hi, drop reactions, or paste any YouTube / video link to queue it.
-=======
     <div className="flex flex-col h-full vynema-card rounded-2xl overflow-hidden">
       {/* Vynema 3-Tab Header: Chat | People | Details */}
       <div className="grid grid-cols-3 gap-1 p-2 border-b border-line bg-canvas/40">
@@ -260,7 +194,6 @@ export default function Chat({
                 <p className="text-xs text-neutral-400 font-medium">No messages yet</p>
                 <p className="text-[11px] text-neutral-500 mt-1">
                   Say hi or paste a YouTube / Vimeo link to share a preview card.
->>>>>>> 1bfbb14 (second commit)
                 </p>
               </div>
             )}
@@ -276,27 +209,6 @@ export default function Chat({
 
               const urlMatch = m.message.match(URL_PATTERN);
               const parsedLink = urlMatch ? parseVideoUrl(urlMatch[1]) : null;
-<<<<<<< HEAD
-              const isMe = m.username === username;
-
-              return (
-                <div key={i} className="space-y-1">
-                  <div className="flex items-baseline gap-2">
-                    <span className={`text-xs font-semibold ${isMe ? "text-fuchsia-400" : "text-violet-400"}`}>
-                      {m.username}
-                    </span>
-                    <span className="text-[10px] text-neutral-600">
-                      {new Date(m.at || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                    </span>
-                  </div>
-                  <p className="text-neutral-200 text-sm break-words leading-relaxed bg-white/[0.03] border border-white/[0.05] rounded-xl px-3 py-2">
-                    {m.message}
-                  </p>
-                  {parsedLink && (
-                    <button
-                      onClick={() => onAddToQueue?.(urlMatch[1])}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/25 transition-colors"
-=======
               const ytId = urlMatch ? extractYouTubeId(urlMatch[1]) : null;
               const isMe = m.username === username;
 
@@ -333,7 +245,6 @@ export default function Chat({
                     <button
                       onClick={() => onAddToQueue?.(urlMatch[1])}
                       className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-accent-soft text-accent hover:bg-accent hover:text-white transition-colors"
->>>>>>> 1bfbb14 (second commit)
                     >
                       + Add {parsedLink.provider} to queue
                     </button>
@@ -344,22 +255,14 @@ export default function Chat({
             <div ref={endRef} />
           </div>
 
-<<<<<<< HEAD
-          <div className="px-3 py-2 flex items-center justify-between border-t border-white/[0.06] bg-white/[0.015]">
-=======
           {/* Emoji Reaction Strip */}
           <div className="px-3 py-1.5 flex items-center justify-between border-t border-line bg-canvas/30">
->>>>>>> 1bfbb14 (second commit)
             {EMOJIS.map((e) => (
               <button
                 key={e}
                 type="button"
                 onClick={() => broadcast?.("reaction:show", { emoji: e })}
-<<<<<<< HEAD
-                className="w-8 h-8 rounded-lg hover:bg-white/[0.08] flex items-center justify-center text-base hover:scale-125 transition-transform"
-=======
                 className="w-8 h-8 rounded-lg hover:bg-white/[0.06] flex items-center justify-center text-base hover:scale-125 transition-transform"
->>>>>>> 1bfbb14 (second commit)
                 title={`React ${e}`}
               >
                 {e}
@@ -367,19 +270,6 @@ export default function Chat({
             ))}
           </div>
 
-<<<<<<< HEAD
-          <form onSubmit={sendMessage} className="p-2.5 border-t border-white/[0.08] flex gap-2 bg-black/30">
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Message or paste video link..."
-              className="flex-1 bg-white/[0.04] border border-white/[0.08] focus:border-violet-500/60 focus:outline-none rounded-xl px-3 py-2 text-sm text-white placeholder:text-neutral-500"
-            />
-            <button
-              type="submit"
-              className="px-3.5 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-xl text-xs font-semibold transition-colors"
-            >
-=======
           <form onSubmit={sendMessage} className="p-2.5 border-t border-line flex gap-2 bg-canvas/50">
             <input
               value={input}
@@ -388,7 +278,6 @@ export default function Chat({
               className="flex-1 bg-surface border border-line focus:border-accent focus:outline-none rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-500"
             />
             <button type="submit" className="btn-primary px-3.5 py-2 rounded-lg text-xs font-medium">
->>>>>>> 1bfbb14 (second commit)
               Send
             </button>
           </form>

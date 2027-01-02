@@ -188,11 +188,7 @@ export default function LibraryPage() {
     setFile(selected);
     if (!title.trim()) {
       const autoTitle = selected.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
-<<<<<<< HEAD
-      setTitle(autoTitle);
-=======
       setTitle(autoTitle.slice(0, 180));
->>>>>>> 1bfbb14 (second commit)
     }
   }
 
@@ -222,11 +218,7 @@ export default function LibraryPage() {
       localStorage.removeItem("wt_pending_movie");
 
       setProgressBytes(file.size);
-<<<<<<< HEAD
-      setSuccess(`Uploaded "${title.trim()}" directly to pCloud /${result.folderName} folder.`);
-=======
       setSuccess(`"${title.trim()}" uploaded directly to pCloud /${result.folderName}.`);
->>>>>>> 1bfbb14 (second commit)
       await loadMovies({ preservePlaybackUrls: false });
       setTitle("");
       setFile(null);
@@ -240,11 +232,7 @@ export default function LibraryPage() {
   }
 
   async function handleDelete(id) {
-<<<<<<< HEAD
-    if (!confirm("Delete this movie from your library AND from pCloud?")) return;
-=======
     if (!confirm("Delete this movie from your library and from pCloud?")) return;
->>>>>>> 1bfbb14 (second commit)
     const response = await fetch(`/api/movies/${id}`, { method: "DELETE", credentials: "include" });
     if (!response.ok) {
       const data = await response.json().catch(() => ({}));
@@ -257,38 +245,6 @@ export default function LibraryPage() {
 
   return (
     <main className="min-h-screen">
-<<<<<<< HEAD
-      <Nav username={user.username} />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-1">
-              pCloud Vault · /{user.username}
-            </p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white">Movie Library</h1>
-            <p className="text-sm text-neutral-400 mt-1">
-              Direct browser-to-pCloud uploads with two-way deletion sync.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {movies && movies.length > 0 && (
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search library..."
-                className="w-44 sm:w-56 bg-white/[0.04] border border-white/[0.08] focus:border-violet-500/60 focus:outline-none rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-neutral-500"
-              />
-            )}
-            <button
-              onClick={() => setShowForm((v) => !v)}
-              disabled={busy}
-              className="px-4 py-2.5 bg-violet-600 hover:bg-violet-500 text-white rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors shadow-lg shadow-violet-600/20 disabled:opacity-50"
-            >
-              {showForm ? "Close uploader" : "+ Upload movie"}
-            </button>
-=======
       <Nav username={user.username} email={user.email} />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
@@ -322,35 +278,18 @@ export default function LibraryPage() {
             <Link href="/rooms/create" className="btn-secondary px-5 py-2.5 rounded-lg text-sm font-medium">
               Create a room
             </Link>
->>>>>>> 1bfbb14 (second commit)
           </div>
         </div>
 
         {success && (
-<<<<<<< HEAD
-          <div className="mb-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3.5 text-sm text-emerald-300">
-=======
           <div className="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3.5 text-sm text-emerald-300">
->>>>>>> 1bfbb14 (second commit)
             {success}
           </div>
         )}
 
-<<<<<<< HEAD
-        {showForm && (
-          <form onSubmit={handleUpload} className="mb-8 glass-card rounded-3xl p-6 sm:p-7 space-y-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-white">Upload to pCloud</h2>
-              <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-                Direct pCloud Bypass · Max 3 GB
-              </span>
-            </div>
-
-=======
         {/* Exact Vynema Upload Form */}
         {showForm && (
           <form onSubmit={handleUpload} className="mb-10 max-w-2xl mx-auto vynema-card rounded-2xl p-6 sm:p-8 space-y-6">
->>>>>>> 1bfbb14 (second commit)
             <div
               onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
               onDragLeave={() => setDragOver(false)}
@@ -359,18 +298,6 @@ export default function LibraryPage() {
                 setDragOver(false);
                 handleSelectFile(e.dataTransfer.files?.[0]);
               }}
-<<<<<<< HEAD
-              className={`rounded-2xl border-2 border-dashed p-6 sm:p-8 text-center transition-colors ${
-                dragOver ? "border-violet-500 bg-violet-500/10" : "border-white/[0.12] bg-black/30"
-              }`}
-            >
-              <p className="text-sm font-medium text-neutral-200 mb-1">
-                {file ? `Selected: ${file.name} (${formatMB(file.size)} MB)` : "Drag & drop a video file here"}
-              </p>
-              <p className="text-xs text-neutral-500 mb-4">MP4, WebM, MOV, MKV, or OGG</p>
-              <label className="inline-block px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-medium text-white cursor-pointer transition-colors">
-                Browse device
-=======
               className={`rounded-xl border border-dashed p-8 text-center transition-colors ${
                 dragOver ? "border-accent bg-accent-soft" : "border-line bg-canvas/50"
               }`}
@@ -386,7 +313,6 @@ export default function LibraryPage() {
               </p>
               <label className="inline-block btn-primary px-5 py-2 rounded-lg text-xs font-medium cursor-pointer">
                 Browse files
->>>>>>> 1bfbb14 (second commit)
                 <input
                   type="file"
                   accept="video/mp4,video/webm,video/ogg,video/quicktime,video/x-matroska"
@@ -398,14 +324,6 @@ export default function LibraryPage() {
             </div>
 
             <div>
-<<<<<<< HEAD
-              <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                Movie title (saved as filename in pCloud/{user.username})
-              </label>
-              <input
-                className="w-full bg-black/40 border border-white/[0.1] focus:border-violet-500 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-neutral-500"
-                placeholder="e.g. Interstellar 2014"
-=======
               <label className="block text-xs font-semibold text-neutral-200 mb-1">Movie Title</label>
               <p className="text-[11px] text-neutral-500 mb-2">
                 This name appears in your library, watch rooms, and as the filename in pCloud/{user.username}.
@@ -414,23 +332,15 @@ export default function LibraryPage() {
                 className="w-full bg-canvas border border-line focus:border-accent focus:outline-none rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-600"
                 placeholder="Interstellar"
                 maxLength={180}
->>>>>>> 1bfbb14 (second commit)
                 value={title}
                 disabled={busy}
                 onChange={(e) => setTitle(e.target.value)}
               />
-<<<<<<< HEAD
-            </div>
-
-            {error && (
-              <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300">
-=======
               <p className="text-[10px] text-neutral-500 text-right mt-1">{title.length}/180</p>
             </div>
 
             {error && (
               <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300">
->>>>>>> 1bfbb14 (second commit)
                 {error}
               </div>
             )}
@@ -438,24 +348,14 @@ export default function LibraryPage() {
             {busy && file && (
               <div className="space-y-2">
                 <div className="flex justify-between text-xs text-neutral-300">
-<<<<<<< HEAD
-                  <span>Uploading directly to pCloud... ({speedMBs.toFixed(1)} MB/s)</span>
-=======
                   <span>Uploading directly to pCloud ({speedMBs.toFixed(1)} MB/s)</span>
->>>>>>> 1bfbb14 (second commit)
                   <span>
                     {formatMB(progressBytes)} / {formatMB(file.size)} MB ({Math.round(progressPercent)}%)
                   </span>
                 </div>
-<<<<<<< HEAD
-                <div className="h-2.5 rounded-full bg-white/[0.08] overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all duration-150"
-=======
                 <div className="h-2 rounded-full bg-white/[0.08] overflow-hidden">
                   <div
                     className="h-full bg-accent transition-all duration-150"
->>>>>>> 1bfbb14 (second commit)
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -465,32 +365,13 @@ export default function LibraryPage() {
             <button
               type="submit"
               disabled={busy || !file || !title.trim()}
-<<<<<<< HEAD
-              className="px-6 py-2.5 bg-violet-600 hover:bg-violet-500 text-white rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
-            >
-              {busy ? "Uploading to pCloud..." : "Upload & Add to Library"}
-=======
               className="w-full btn-primary py-2.5 rounded-lg text-sm font-medium disabled:opacity-50"
             >
               {busy ? "Uploading to pCloud..." : "Upload & add to library"}
->>>>>>> 1bfbb14 (second commit)
             </button>
           </form>
         )}
 
-<<<<<<< HEAD
-        {movies && movies.length === 0 && (
-          <div className="glass-card rounded-3xl py-20 px-6 text-center border-dashed">
-            <p className="text-lg font-semibold text-white mb-2">Your library is empty</p>
-            <p className="text-sm text-neutral-400 mb-6 max-w-md mx-auto">
-              Upload a video directly to your pCloud folder to preview it here and stream it in private rooms.
-            </p>
-            <button
-              onClick={() => setShowForm(true)}
-              className="px-5 py-2.5 bg-violet-600 hover:bg-violet-500 text-white rounded-xl text-sm font-semibold transition-colors"
-            >
-              + Upload your first movie
-=======
         {/* Search bar when movies exist */}
         {movies && movies.length > 0 && (
           <div className="mb-6 flex items-center justify-between gap-4">
@@ -515,23 +396,15 @@ export default function LibraryPage() {
             </p>
             <button onClick={() => setShowForm(true)} className="btn-primary px-5 py-2.5 rounded-lg text-sm font-medium">
               Upload your first movie
->>>>>>> 1bfbb14 (second commit)
             </button>
           </div>
         )}
 
-<<<<<<< HEAD
-        {movies && movies.length > 0 && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredMovies.map((movie) => (
-              <div key={movie.id} className="glass-card rounded-2xl overflow-hidden flex flex-col group">
-=======
         {/* Movie Cards Grid */}
         {movies && movies.length > 0 && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredMovies.map((movie) => (
               <div key={movie.id} className="vynema-card rounded-2xl overflow-hidden flex flex-col">
->>>>>>> 1bfbb14 (second commit)
                 <div className="aspect-video bg-black relative">
                   {movie.video_url ? (
                     <video
@@ -555,42 +428,19 @@ export default function LibraryPage() {
                       }}
                     />
                   ) : (
-<<<<<<< HEAD
-                    <div className="w-full h-full flex items-center justify-center text-neutral-600 text-3xl">
-                      🎬
-                    </div>
-=======
                     <div className="w-full h-full flex items-center justify-center text-neutral-600 text-2xl">🎬</div>
->>>>>>> 1bfbb14 (second commit)
                   )}
                 </div>
 
                 <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
-<<<<<<< HEAD
-                    <h3 className="font-semibold text-white truncate" title={movie.title}>
-=======
                     <h3 className="font-medium text-white truncate" title={movie.title}>
->>>>>>> 1bfbb14 (second commit)
                       {movie.title}
                     </h3>
                     <p className="text-[11px] text-neutral-500 mt-0.5">
                       {movie.stream_mode === "direct" ? "Direct pCloud stream" : "pCloud vault"}
                     </p>
                   </div>
-<<<<<<< HEAD
-
-                  <div className="flex items-center justify-between pt-2 border-t border-white/[0.06]">
-                    <Link
-                      href={`/rooms/create?movieId=${encodeURIComponent(movie.id)}`}
-                      className="px-3.5 py-1.5 rounded-lg bg-violet-600/20 hover:bg-violet-600 text-violet-300 hover:text-white text-xs font-semibold transition-colors"
-                    >
-                      ▶ Watch in room
-                    </Link>
-                    <button
-                      onClick={() => handleDelete(movie.id)}
-                      className="text-xs text-neutral-500 hover:text-red-400 px-2 py-1 rounded-lg hover:bg-red-500/10 transition-colors"
-=======
                   <div className="flex items-center justify-between pt-3 border-t border-line">
                     <Link
                       href={`/rooms/create?movieId=${encodeURIComponent(movie.id)}`}
@@ -601,7 +451,6 @@ export default function LibraryPage() {
                     <button
                       onClick={() => handleDelete(movie.id)}
                       className="text-xs text-neutral-500 hover:text-red-400 transition-colors"
->>>>>>> 1bfbb14 (second commit)
                     >
                       Remove
                     </button>
