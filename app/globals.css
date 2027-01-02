@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+<<<<<<< HEAD
+=======
+:root,
+[data-theme="velvet-palace"] {
+  --bg-canvas: #120d0d;
+  --bg-surface: #1b1414;
+  --bg-surface-2: #241b1b;
+  --border-line: rgba(255, 232, 224, 0.08);
+  --accent: #d95548;
+  --accent-hover: #e56255;
+  --accent-soft: rgba(217, 85, 72, 0.16);
+  --serif-muted: #b96258;
+  --glow-1: rgba(185, 58, 48, 0.19);
+  --glow-2: rgba(120, 38, 34, 0.14);
+}
+
+[data-theme="film-noir"] {
+  --bg-canvas: #0b0b0c;
+  --bg-surface: #141416;
+  --bg-surface-2: #1d1d21;
+  --border-line: rgba(255, 255, 255, 0.09);
+  --accent: #e5e5e5;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --serif-muted: #9ca3af;
+  --glow-1: rgba(255, 255, 255, 0.07);
+  --glow-2: rgba(160, 160, 170, 0.05);
+}
+
+[data-theme="drive-in"] {
+  --bg-canvas: #0c0d16;
+  --bg-surface: #141624;
+  --bg-surface-2: #1d2034;
+  --border-line: rgba(216, 225, 255, 0.09);
+  --accent: #e64980;
+  --accent-hover: #f05a8e;
+  --accent-soft: rgba(230, 73, 128, 0.16);
+  --serif-muted: #c26a96;
+  --glow-1: rgba(230, 73, 128, 0.16);
+  --glow-2: rgba(76, 110, 245, 0.14);
+}
+
+[data-theme="midnight-reel"] {
+  --bg-canvas: #090e16;
+  --bg-surface: #101826;
+  --bg-surface-2: #182336;
+  --border-line: rgba(190, 215, 255, 0.09);
+  --accent: #4c8bf5;
+  --accent-hover: #6099f8;
+  --accent-soft: rgba(76, 139, 245, 0.16);
+  --serif-muted: #6e98d6;
+  --glow-1: rgba(76, 139, 245, 0.17);
+  --glow-2: rgba(34, 82, 168, 0.12);
+}
+
+>>>>>>> 1bfbb14 (second commit)
+@layer base {
+  html,
+  body {
+    height: 100%;
+<<<<<<< HEAD
+    background-color: #07070c;
+    color: #f4f4f8;
+=======
+    background-color: var(--bg-canvas);
+    color: #f3ece9;
+>>>>>>> 1bfbb14 (second commit)
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+<<<<<<< HEAD
+    background: rgba(139, 92, 246, 0.35);
+=======
+    background: var(--accent-soft);
+>>>>>>> 1bfbb14 (second commit)
+    color: #ffffff;
+  }
+}
+
+<<<<<<< HEAD
+.cinema-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(217, 70, 239, 0.08), transparent 65%),
+    #07070c;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+=======
+.vynema-bg {
+  background:
+    radial-gradient(ellipse 75% 42% at 50% -10%, var(--glow-1), transparent 72%),
+    radial-gradient(ellipse 45% 32% at 88% 8%, var(--glow-2), transparent 65%),
+    var(--bg-canvas);
+}
+
+.vynema-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+}
+
+.vynema-card-hover {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.vynema-card-hover:hover {
+  border-color: rgba(255, 232, 224, 0.18);
+  background: var(--bg-surface-2);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  transition: background-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+}
+
+[data-theme="film-noir"] .btn-primary {
+  color: #0b0b0c;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-line);
+  color: #efe7e4;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 232, 224, 0.18);
+}
+
+.micro-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--serif-muted);
+>>>>>>> 1bfbb14 (second commit)
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+<<<<<<< HEAD
+  background: rgba(255, 255, 255, 0.14);
+=======
+  background: rgba(255, 232, 224, 0.14);
+>>>>>>> 1bfbb14 (second commit)
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+<<<<<<< HEAD
+  background: rgba(255, 255, 255, 0.25);
+=======
+  background: rgba(255, 232, 224, 0.25);
+>>>>>>> 1bfbb14 (second commit)
+}

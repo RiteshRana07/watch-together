@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: watchtogether
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PCLOUD_API_HOST
+        value: https://api.pcloud.com
+      - key: PCLOUD_FOLDER
+        value: /WatchTogether
+      - key: PCLOUD_STREAM_MODE
+        value: direct
+      - key: JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: PCLOUD_ACCESS_TOKEN
+        sync: false
+      - key: PCLOUD_UPLOAD_LINK_CODE
+        sync: false
+      - key: PUSHER_APP_ID
+        sync: false
+      - key: PUSHER_KEY
+        sync: false
+      - key: PUSHER_SECRET
+        sync: false
+      - key: PUSHER_CLUSTER
+        sync: false
+      - key: NEXT_PUBLIC_PUSHER_KEY
+        sync: false
+      - key: NEXT_PUBLIC_PUSHER_CLUSTER
+        sync: false
