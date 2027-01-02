@@ -20,7 +20,7 @@ const STEPS = [
 
 const FAQ = [
   {
-    q: "Is it actually in sync, or "sync" in the marketing sense?",
+    q: 'Is it actually in sync, or "sync" in the marketing sense?',
     a: "Every play, pause, and seek broadcasts immediately over Pusher WebSockets, paired with a lightweight heartbeat that keeps drift under a second across laptops, phones, and tablets.",
   },
   {
