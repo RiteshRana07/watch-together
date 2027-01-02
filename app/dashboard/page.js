@@ -1,25 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-<<<<<<< HEAD
-import { useRouter } from "next/navigation";
-=======
->>>>>>> 1bfbb14 (second commit)
 import Nav from "../../components/Nav";
 import { useCurrentUser } from "../../lib/use-current-user";
 
 export default function Dashboard() {
   const user = useCurrentUser();
-<<<<<<< HEAD
-  const router = useRouter();
   const [movies, setMovies] = useState(null);
   const [rooms, setRooms] = useState(null);
-  const [joinCode, setJoinCode] = useState("");
-  const [joinError, setJoinError] = useState("");
-=======
-  const [movies, setMovies] = useState(null);
-  const [rooms, setRooms] = useState(null);
->>>>>>> 1bfbb14 (second commit)
 
   useEffect(() => {
     if (!user) return;
@@ -27,105 +15,6 @@ export default function Dashboard() {
     fetch("/api/rooms").then((r) => r.json()).then((d) => setRooms(d.rooms || [])).catch(() => setRooms([]));
   }, [user]);
 
-<<<<<<< HEAD
-  async function handleQuickJoin(e) {
-    e.preventDefault();
-    setJoinError("");
-    const code = joinCode.trim().toUpperCase();
-    if (!code) return;
-    const res = await fetch(`/api/rooms/${code}`);
-    if (!res.ok) return setJoinError("Room not found");
-    router.push(`/room/${code}`);
-  }
-
-  if (!user) return null;
-
-  return (
-    <main className="min-h-screen">
-      <Nav username={user.username} />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-        {/* Hero Command Card */}
-        <section className="relative overflow-hidden rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-600/20 via-[#0f0f1a] to-fuchsia-600/10 p-6 sm:p-10">
-          <div className="grid lg:grid-cols-[1fr_320px] gap-8 items-center">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-violet-300 mb-2">
-                Private Cinema Hub
-              </p>
-              <h1 className="text-2xl sm:text-4xl font-bold text-white mb-3">
-                Welcome back, {user.username}.
-              </h1>
-              <p className="text-sm sm:text-base text-neutral-300/80 max-w-xl mb-6 leading-relaxed">
-                Upload movies directly to your pCloud folder or start a synced room from YouTube, Vimeo, Dailymotion, or Google Drive.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/rooms/create"
-                  className="px-5 py-2.5 bg-violet-600 hover:bg-violet-500 text-white rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-violet-600/25"
-                >
-                  + Create Watch Room
-                </Link>
-                <Link
-                  href="/library"
-                  className="px-5 py-2.5 bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.1] text-white rounded-xl text-sm font-semibold transition-colors"
-                >
-                  Upload to pCloud
-                </Link>
-              </div>
-            </div>
-
-            {/* Quick Join Box */}
-            <form onSubmit={handleQuickJoin} className="glass-card rounded-2xl p-5 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
-                Join by Invite Code
-              </p>
-              <div className="flex gap-2">
-                <input
-                  value={joinCode}
-                  onChange={(e) => setJoinCode(e.target.value)}
-                  placeholder="AB12CD"
-                  maxLength={8}
-                  className="flex-1 bg-black/50 border border-white/[0.1] focus:border-violet-500 focus:outline-none rounded-xl px-3.5 py-2 text-sm uppercase tracking-widest text-white placeholder:text-neutral-600"
-                />
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-semibold transition-colors"
-                >
-                  Join
-                </button>
-              </div>
-              {joinError && <p className="text-xs text-red-400">{joinError}</p>}
-            </form>
-          </div>
-        </section>
-
-        {/* Stats */}
-        <div className="grid sm:grid-cols-3 gap-4">
-          <div className="glass-card rounded-2xl p-5">
-            <p className="text-xs uppercase tracking-wider text-neutral-500 mb-1">pCloud Library</p>
-            <p className="text-3xl font-bold text-white">{movies ? movies.length : "—"}</p>
-            <p className="text-xs text-neutral-400 mt-1">Videos synced in /{user.username}</p>
-          </div>
-          <div className="glass-card rounded-2xl p-5">
-            <p className="text-xs uppercase tracking-wider text-neutral-500 mb-1">Active Rooms</p>
-            <p className="text-3xl font-bold text-white">{rooms ? rooms.length : "—"}</p>
-            <p className="text-xs text-neutral-400 mt-1">Private rooms hosted by you</p>
-          </div>
-          <div className="glass-card rounded-2xl p-5">
-            <p className="text-xs uppercase tracking-wider text-neutral-500 mb-1">Storage Bypass</p>
-            <p className="text-3xl font-bold text-emerald-400">Direct</p>
-            <p className="text-xs text-neutral-400 mt-1">Zero server upload bandwidth</p>
-          </div>
-        </div>
-
-        {/* Recent Rooms */}
-        {rooms && rooms.length > 0 && (
-          <section>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-white">Your Recent Rooms</h2>
-              <Link href="/rooms" className="text-xs text-violet-400 hover:text-violet-300">
-                View all →
-=======
   if (!user) return null;
 
   const movieCount = movies ? movies.length : 0;
@@ -204,32 +93,10 @@ export default function Dashboard() {
               </div>
               <Link href="/rooms" className="text-xs text-serif-muted hover:text-white transition-colors">
                 All rooms →
->>>>>>> 1bfbb14 (second commit)
               </Link>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {rooms.slice(0, 6).map((r) => (
-<<<<<<< HEAD
-                <Link
-                  key={r.id}
-                  href={`/room/${r.code}`}
-                  className="glass-card rounded-2xl p-5 hover:border-violet-500/40 transition-all group"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/25">
-                      {r.code}
-                    </span>
-                    <span className="text-[11px] text-neutral-500">
-                      Max {r.max_participants || "—"}
-                    </span>
-                  </div>
-                  <p className="font-semibold text-white group-hover:text-violet-300 transition-colors truncate">
-                    {r.name}
-                  </p>
-                  <p className="text-xs text-neutral-500 truncate mt-1">
-                    {r.original_video_title || r.video_title || "Ready to play"}
-                  </p>
-=======
                 <Link key={r.id} href={`/room/${r.code}`} className="vynema-card-hover rounded-2xl p-5 block">
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">
@@ -242,13 +109,10 @@ export default function Dashboard() {
                     {r.original_video_title || r.video_title || "Ready to play"}
                   </p>
                   <p className="text-xs text-accent font-medium mt-4">Enter room →</p>
->>>>>>> 1bfbb14 (second commit)
                 </Link>
               ))}
             </div>
           </section>
-<<<<<<< HEAD
-=======
         ) : (
           <section>
             <p className="micro-label mb-2">OPENING NIGHT</p>
@@ -267,7 +131,6 @@ export default function Dashboard() {
               ))}
             </div>
           </section>
->>>>>>> 1bfbb14 (second commit)
         )}
       </div>
     </main>
